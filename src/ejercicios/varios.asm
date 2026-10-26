@@ -52,18 +52,50 @@ mov esi, 0
        je .multiplo
        inc ecx
        cmp ecx, ebx
-       jb .loop
-       je .noPerfecto
+       jmp .loop
 
-.multiplo: add esi, ecx
-           cmp esi, ebx
+.multiplo: cmp ecx, ebx
+           je .comparar
+           add esi, ecx
+           inc ecx
+           jmp .loop
+
+.comparar: cmp esi, ebx
            je .perfecto
-           jb .loop
-
+           ja .noPerfecto
 .perfecto: mov al, 1
            ret
 
 .noPerfecto: mov al, 0
            ret
+
+
+;Ejercicio 2: Máximo común divisor (25 pts)
+;Implementa el algoritmo de Euclides. La subrutina recibe dos números positivos en eax y ebx, 
+;y retorna el MCD en eax. Puedes usar DIV 
+;(recuerda que el residuo queda en edx, y que edx debe ponerse en 0 antes de dividir).
+;Ejemplos: (48, 18) → 6, (17, 5) → 1.
            
-           
+Euclides:
+
+mov ecx, eax
+mov edi, ebx
+
+.loop: xor edx, edx
+       div ebx
+       cmp edx, 0
+       je .comparar
+       dec ebx
+       cmp ebx, 0
+       je .salir
+       mov eax, ecx
+       jmp .loop
+
+.comparar: xor edx, edx
+           mov eax, edi
+           div ebx
+           cmp edx, 0
+           je .salir
+           jne .loop
+.salir: mov eax, ebx 
+
