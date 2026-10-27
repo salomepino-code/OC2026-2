@@ -8,7 +8,7 @@ palindromo:
 
 xor ecx, ecx
 xor edi, edi
-mov esi, ex
+mov esi, edx
 
 .longitud: cmp byte[edx], 0
            jz .final
@@ -17,8 +17,16 @@ mov esi, ex
            jmp .longitud
 
 .final: mov edi, edx
-        dec esi
-.loop: 
+        dec edi
+
+.loop: cmp esi, edi
+       jae .palindromo
+       mov bl, [esi]
+       cmp bl, [edi]
+       jne .noPalindromo
+       inc esi
+       dec edi
+       jmp .loop
 
 .palindromo: mov al, 1
              ret
