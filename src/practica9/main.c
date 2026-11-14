@@ -1,11 +1,13 @@
 #include <stdio.h>
 #define MAX 6
 
-extern int _minimo(int*,int);
+extern int _minimo(int *arr,int);
 extern int _maximo(int *arr,int len);
 extern int _sumatoria(int *arr,int len);
 
 int minimoC(int *arreglo,int len);
+int maximoC(int *arreglo,int len);
+int sumatoriaC(int *arreglo,int len);
 
 int main(void)
 {
@@ -33,14 +35,25 @@ int minimoC(int *arreglo,int len)
 	return min;
 }
 
-int minimoC(int *arreglo,int len)
+int maximoC(int *arreglo,int len)
 {
-	int min = arreglo[0];
+	int max = arreglo[0];
 	for(int i=0; i<len;i++)
 	{
-		if( arreglo[i] < min)
-			min = arreglo[i];
+		if( arreglo[i] > max)
+			max = arreglo[i];
 	}
 	
-	return min;
+	return max;
+}
+
+int sumatoriaC(int *arreglo,int len)
+{
+	int sumatoria = 0;
+	for(int i=0; i<len;i++)
+	{
+		sumatoria += arreglo[i];
+	} 
+	
+	return sumatoria;
 }
