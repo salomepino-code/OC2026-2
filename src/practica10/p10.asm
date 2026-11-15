@@ -10,10 +10,10 @@
 
 
 section	.text
-    global _setbit   
-    global _getbit  
+    global _set_bit   
+    global _get_bit  
 	
-    _setbit:
+    _set_bit:
         PROTOENTRADA
 		mov edx, [ebp+8]
 		mov cl, [ebp+12]
@@ -25,21 +25,21 @@ section	.text
 		PROTOSALIDA
 		ret
 
-    _getbit:
+    _get_bit:
         PROTOENTRADA
 		mov al, [ebp+8]
 		mov cl, [ebp+12]
 		ror al, cl
-		shl al, 1
+		shr al, 1
 		jc .uno
-		jnc .cero
+		jmp .cero
 
 		.uno: 
 		mov al, 1
-		jmp.fin
+		jmp .fin
 
 		.cero: 
-		mov al, 0
+		mov al, 0  
 		.fin:
 		PROTOSALIDA
 		ret
