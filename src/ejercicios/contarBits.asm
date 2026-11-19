@@ -17,3 +17,19 @@ xor al, al
 
 .ret: pop ebx
       ret
+
+contarBit:
+push ebp
+mov eb 
+push ebx
+mov cx, 32
+xor al, al
+
+.buscar: shr ebx, 1
+         jnc .seguir
+         inc al
+         
+.seguir: loop .buscar
+
+.ret: pop ebx
+      ret
